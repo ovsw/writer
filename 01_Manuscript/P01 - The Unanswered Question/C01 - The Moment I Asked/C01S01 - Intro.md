@@ -1,8 +1,7 @@
 ### Chapter 1: The Moment I Asked
 
-Ovi Savescu poses two fundamental questions: what is good, and why does it matter. Rather than offering theoretical answers, Ovi chooses to respond through personal memory, suggesting that lived experience holds greater weight than abstract philosophy in addressing these inquiries.
-
----
+<!-- Ovi Savescu poses two fundamental questions: what is good, and why does it matter. Rather than offering theoretical answers, Ovi chooses to respond through personal memory, suggesting that lived experience holds greater weight than abstract philosophy in addressing these inquiries.
+-->
 
 To start us off, I'd like to ask you _the_ question: "what is good?"
 
