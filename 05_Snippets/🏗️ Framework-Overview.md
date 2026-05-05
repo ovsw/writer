@@ -1,4 +1,4 @@
-# Glossary and Summary
+œ# Glossary and Summary
 
 This 4-part taxonomy (EUPB, AUPB, Agonics, Hedonics) is the absolute bedrock of the theory of “The Good”.
 
@@ -104,8 +104,8 @@ Because the Animal layer comes first biologically, humans constantly try to use 
 
 1. **The Biological Fact (The Horse):** You must be alive to be moral. The animal layer came first. When objective survival is threatened, the biological imperative takes over. Evolution zeroes out moral martyrs.
 2. **The Temptation (The Bypass):** Because biology _compels_ us to survive, we desperately want to _justify_ the immoral acts we commit to survive. But if you allow "necessity" to justify initiating force (stealing, killing), you destroy morality entirely. Human nature will instantly expand "necessity" to cover "convenience," "risk," or "fear" (e.g., _I stole because I might be hungry tomorrow_).
-3. **The Epistemic Wall (The Solution):** Why can we never morally justify initiating aggression for survival? **Because you cannot predict the future.** You can never know with 100% certainty that initiating evil is your _only_ option. Rescue might be five minutes away. A stranger might offer food. Because you cannot know the future, initiating force for survival is always based on a _guess_. You cannot base a universal moral law on a subjective prediction.
-4. **The Certainty of Defense:** Conversely, self-defense happens exclusively in the _present_. You do not have to predict the future when a man swings a club at your head; the violence is an objective, immediate reality. Therefore, self-defense is 100% morally justified, while survival-driven aggression is never justified.
+3. **The Epistemic Wall (The Solution):** Why can we never morally justify initiating aggression for survival? **Because you cannot predict the future.** You can never know with 100% certainty that initiating evil is your _only_ option. Rescue might be five minutes away. A stranger might offer food. Because you cannot know the future, initiating force for survival is always based on a _guess_. Any attempt to claim absolute future certainty to justify survival aggression is merely the animal layer rationalizing a biological imperative. You cannot base a universal moral law on a subjective prediction.
+4. **The Certainty of Defense vs. Survival Precognition:** Conversely, self-defense is not justified because it requires zero prediction of the immediate future (e.g., predicting that a swinging club will connect). It is justified because the aggressor has *already* breached the biological boundary (EUPB) in the present moment through their intent and action. This objectively transfers moral liability to the aggressor in the present. Self-defense is a response to an immediate ethical breach by another party, whereas survival-necessity (the "survival bypass") relies purely on predicting a future outcome without an immediate ethical breach. Therefore, self-defense is 100% morally justified, while survival-driven aggression is never justified.
 
 # Core Argument Summary
 
