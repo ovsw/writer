@@ -38,17 +38,17 @@ The dynamic between Agonics and Hedonics is the psychological engine that makes 
 
 - **Meaningless Pleasure is Hell:** A life of pure Hedonics (binge-watching, junk food, drug use) with no Agonics leads to aesthetic decay, depression, and a zero-vector on the scale of Good. It is the life of a parasite.
 - **Meaningless Suffering is Hell:** A life of pure suffering without an Agonic goal or Hedonic recovery is mere masochism.
-- **The Optimal Loop:** True human flourishing requires **Meaningful Suffering** (Agonics)—the difficult, exhausting work of building power, raising children, creating art, and protecting the team. Because this expends finite biological energy, **Proximate Pleasure** (Hedonics) is strategically required to physically and mentally energize the agent, recovering their strength for the next bout of meaningful suffering.
+- **The Optimal Loop:** True human flourishing requires **Meaningful Suffering** (Agonics)—the difficult, exhausting work of building power, raising children, creating art, and protecting the team. Because this expends finite biological energy, **Proximate Pleasure** (Hedonics) is strategically required to physically and mentally energize the agent, recovering their strength for the next bout of meaningful suffering. However, Hedonics is not *merely* a utilitarian refueling mechanism on an endless treadmill.
 
-In this framework, pleasure is no longer a guilty indulgence; it is the vital metabolic fuel required to power the Agonic journey toward the Aesthetic ideal.
+In this framework, pleasure is no longer a guilty indulgence; it is the vital metabolic and psychological fuel required to power the Agonic journey during the climb. Crucially, when an Agonic victory is achieved, Hedonics becomes the biological reward signal of success. It is the subjective resonance of "The Good" (AUPB) having been realized in the material world, providing the profound satisfaction that gives joy its intrinsic value and justifies the agent's continued existence at the summit.
 
 In conclusion:
 
 - life without pleasure is hell, but so is life without meaning.
 - a life devoid of suffering is hell, just as a life full of only suffering.
-- Suffering that is meaningless is just as bad as pleasure that is meaningless. Proximal Pleasure's meaning should be to energize and recover our strength for the next bout of meaningful suffering, which in turn, should advance us towards our ultimate agonic goal.
+- Suffering that is meaningless is just as bad as pleasure that is meaningless. Proximal Pleasure's meaning is to energize our strength for meaningful suffering, but it is also the ultimate subjective resonance of an Agonic victory.
 
-Importantly, Hedonics is not a reward or a treat for doing the agonic work. hedonics can never be the goal, otherwise we fall into hedonism.
+Importantly, Hedonics should not be the sole driver of the system, otherwise we fall into hedonism. But it is not merely a tool for more work; it is the necessary psychological fuel during the climb, and the ultimate subjective experience of the summit.
 
 ### **UPB term Expansion**
 
