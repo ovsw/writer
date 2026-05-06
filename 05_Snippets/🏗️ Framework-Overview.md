@@ -1,4 +1,6 @@
-œ# Glossary and Summary
+#essential
+
+# Glossary and Summary
 
 This 4-part taxonomy (EUPB, AUPB, Agonics, Hedonics) is the absolute bedrock of the theory of “The Good”.
 
@@ -11,7 +13,7 @@ A crucial overarching model for this theory visualizes "The Good" as a mathemati
 - **Zero:** A state of perfect moral harmlessness but zero effective power (e.g., a person in a coma).
   Power applied efficiently toward life is a positive vector. Power multiplied by a breach of Ethics (coercion, theft) instantly flips the entire vector into the negative. Power wasted on non-adaptive nonsense simply drops the magnitude toward zero.
 
-## **1\. UPB: Universally Preferable Behavior (The Game Itself)**
+## **1. UPB: Universally Preferable Behavior (The Game Itself)**
 
 UPB constitutes the absolute, universal framework of reality. These are the constants that apply to all humans, at all times, simultaneously. It is divided into two objective branches:
 
@@ -24,7 +26,7 @@ UPB constitutes the absolute, universal framework of reality. These are the cons
   - **Function:** It is strictly positive and aspirational. It dictates what one _should_ do to become as capable and flourishing as possible.
   - **Nature:** Non-enforceable but objectively true. It sets the target (survival, growth, and the cultivation of "The Good").
 
-## **2\. IPB: Individually Preferable Behavior (The Player)**
+## **2. IPB: Individually Preferable Behavior (The Player)**
 
 IPB constitutes the agent-relative application of UPB. Because each player starts with different genetics, environments, and resources, IPB governs how the specific individual actually plays the game. It is divided into an objective strategy and a subjective sensory experience:
 
@@ -78,14 +80,14 @@ UPB should be defined as not only Stefan Molyneux universally preferable behavio
 
 The human being operates on a two-layer biological and psychological stack. The hierarchy describes the order of _emergence_, not a ranking of _authority_. The foundation is poured before the walls go up, but the foundation does not get to veto the blueprint.
 
-### **1\. The Animal Layer (The Foundation)**
+### **1. The Animal Layer (The Foundation)**
 
 - **Function:** Immediate survival, biological maintenance, threat detection.
 - **Mechanism:** _Feeling_. Feeling is a signal (a spark) about how immediate needs are being met. It says "move, fight, flee, chase, grieve\!" It is naturally vague, fast, and powerful because precision costs time, and time kills.
 - **Nature:** Strictly pre-moral. It does not construct frameworks, and it does not care about universal principles. It is the "smoke detector" of the organism—it sounds the alarm, but it cannot put out the fire.
 - **Role in the Framework:** Sustained and replenished by **Hedonics** (rest, recovery, proximate pleasure).
 
-### **2\. The Human Layer (The House)**
+### **2. The Human Layer (The House)**
 
 - **Function:** Long-term meaning, abstract reasoning, and the pursuit of the Good.
 - **Mechanism:** _Morality and Reason_. Morality is not an accessory to humanity; it is a _constituent_ of it. This layer creates the frameworks, builds the tools, tests the propositions, and transmits them to the next generation.
