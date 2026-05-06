@@ -1,0 +1,1 @@
+"But me, I've always felt I know us as the truth. But the only thing that really hurts us in life is the voice of our own conscience, telling us a story about right and wrong. And if you know how to turn your head just right into the wind, you can make that voice go down to a whisper. After a while, you might never hear it at all." - Hwow to Make a Killing (2026)

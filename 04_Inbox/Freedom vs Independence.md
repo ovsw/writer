@@ -1,0 +1,1 @@
+"Freedom. To most, it is an idea, an abstract thought that pertains to control. That's not freedom. That's independence. Freedom is riding wild over untamed land with no notion any moment exists beyond the one you are living." – 1883, S01E02
