@@ -8,18 +8,18 @@ This 4-part taxonomy (EUPB, AUPB, Agonics, Hedonics) is the absolute bedrock of 
 
 A crucial overarching model for this theory visualizes "The Good" as a mathematical vector on a scale from -∞ to +∞:
 
-- **Magnitude (Scalar):** Aesthetics (The total amount of Power/Capacity to do work, guided by optimization and efficiency).
+- **Magnitude (Scalar):** Aesthetics. This measures *adaptive power*, not just raw energy. It is the specific capacity to adapt the environment to the individual, and the individual to the environment, guided by optimization and efficiency. 
 - **Direction (Vector):** Ethics (EUPB acts strictly as a Boolean Gatekeeper: Positive/Good [+1] or Negative/Evil [-1]). Ethics does _not_ provide the positive goal; it only tracks the boundary of aggression.
 - **Zero:** A state of perfect moral harmlessness but zero effective power (e.g., a person in a coma).
-  Power applied efficiently toward life is a positive vector. Power multiplied by a breach of Ethics (coercion, theft) instantly flips the entire vector into the negative. Power wasted on non-adaptive nonsense simply drops the magnitude toward zero.
+  Adaptive power applied efficiently toward life creates a positive vector. Power multiplied by a deliberate breach of Ethics (initiating force) instantly flips the entire vector into the negative. Because EUPB requires intent, harm caused by pure accident or ignorance does not flip the vector to negative; instead, it reveals a profound deficit in *adaptive* capacity, dropping the magnitude toward zero. Power wasted on non-adaptive nonsense similarly zeroes out the magnitude.
 
 ## **1. UPB: Universally Preferable Behavior (The Game Itself)**
 
 UPB constitutes the absolute, universal framework of reality. These are the constants that apply to all humans, at all times, simultaneously. It is divided into two objective branches:
 
 - **EUPB (Ethical Universally Preferable Behavior) — The Rules of the Game:**
-  - **Definition:** The objective moral boundaries deduced from non-self-defeating universal preferences.
-  - **Function:** It is strictly negative and prohibitive. It determines what one _cannot_ do without becoming evil (e.g., no initiation of force, theft, or murder).
+  - **Definition:** The objective moral boundaries deduced from non-self-defeating universal preferences (functionally equivalent to the Non-Aggression Principle).
+  - **Function:** It is strictly negative and prohibitive. It determines what one _cannot_ do without becoming evil (i.e., no initiation of force against another's person or property).
   - **Nature:** Enforceable, absolute, and foundational. It keeps the game playable by preventing players from destroying the board or each other.
 - **AUPB (Aesthetic Universally Preferable Behavior) — The Objective of the Game:**
   - **Definition:** The objective truth of beauty, derived from the universal recognition of power, capacity, and thermodynamic efficiency.
