@@ -14,7 +14,7 @@ The objective is to build an AI-powered workspace that acts as a cognitive exosk
 Specifically, the system aims to:
 
 1. **Accumulate Knowledge Persistently:** Provide a mechanism where raw thoughts and transcripts are systematically ingested, vetted for contradictions, and permanently filed into an atomic, easily searchable knowledge base.
-2. **Offload Administrative Labor:** Delegate semantic search, file updates, narrative continuity checks, and initial prose drafting to specialized AI personas (the Librarian and the Ghostwriter).
+2. **Offload Administrative Labor:** Delegate semantic search, file updates, narrative continuity checks, and initial prose drafting to specialized AI personas (the Reasoner and the Ghostwriter).
 3. **Enhance Critical Reasoning:** Use dedicated AI personas (the Reasoning Partner and the Critic) as adversarial peers to stress-test logical frameworks and grade drafts against explicit plans.
 4. **Preserve Human Authority:** Guarantee that the AI never makes autonomous philosophical choices. The system handles the bookkeeping and synthesis, but every conceptual update, structural plan, and manuscript revision requires explicit human approval.
 
@@ -136,8 +136,6 @@ Its responsibilities include:
 - helping determine where new information belongs in the wiki
 - helping determine how new information affects existing wiki files
 - synthesizing planning outputs for manuscript sections
-
-In other words, the Reasoner includes the higher-level “librarian-like” reasoning function. There is **not** a separate Librarian persona in the intended design.
 
 ### 2. The Ghostwriter
 
