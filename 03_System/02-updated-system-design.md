@@ -1,14 +1,14 @@
-Here is the revised summary, written from an objective, third-person perspective suitable for external readers or project documentation:
+# Project Context: Problem Statement & Goal
 
-### Project Context: Problem Statement & Goal
+## **The Problem: Cognitive Overload & Context Decay**
 
-**The Problem: Cognitive Overload & Context Decay**
 Writing a rigorously consistent, framework-driven philosophical book exceeds the working memory of both human authors and AI models. When relying on standard AI workflows, two major points of failure occur:
 
 1. **Knowledge Degradation:** As new notes are ingested or ideas evolve, nuanced definitions drift. AI context windows become bloated with irrelevant text, causing the AI to hallucinate or introduce logical contradictions into the philosophical framework.
 2. **Administrative Paralysis:** The author becomes bogged down by the busywork of cross-referencing concepts, updating definitions across multiple chapters, and manually retrieving context for the AI, leaving little cognitive bandwidth for high-level reasoning and creative decision-making.
 
-**The Goal: The Cognitive Exoskeleton**
+## **The Goal: The Cognitive Exoskeleton**
+
 The objective is to build an AI-powered workspace that acts as a cognitive exoskeleton. It must seamlessly separate the _compounding of knowledge_ (the Wiki) from the _generation of output_ (the Manuscript) while keeping the human author strictly in the loop as the executive arbiter.
 
 Specifically, the system aims to:
@@ -18,51 +18,336 @@ Specifically, the system aims to:
 3. **Enhance Critical Reasoning:** Use dedicated AI personas (the Reasoning Partner and the Critic) as adversarial peers to stress-test logical frameworks and grade drafts against explicit plans.
 4. **Preserve Human Authority:** Guarantee that the AI never makes autonomous philosophical choices. The system handles the bookkeeping and synthesis, but every conceptual update, structural plan, and manuscript revision requires explicit human approval.
 
-Here is the companion summary detailing the core problem and the ultimate goal of the project.
+# System Architecture: Shared Understanding
 
-### Project Context: Problem Statement & Goal
+## Core Idea
 
-**The Problem: Cognitive Overload & Context Decay**
-Writing a rigorously consistent, framework-driven philosophical book (such as your work on Agonics) exceeds the working memory of both human authors and AI models. When relying on standard AI workflows, two major points of failure occur:
+This project combines two closely related but distinct systems inside a single monorepo:
 
-1. **Knowledge Degradation:** As new notes are ingested or ideas evolve, nuanced definitions drift. AI context windows become bloated with irrelevant text, causing the AI to hallucinate or introduce logical contradictions into the framework.
-2. **Administrative Paralysis:** The human author becomes bogged down by the busywork of cross-referencing concepts, updating definitions across multiple chapters, and manually retrieving context for the AI, leaving little cognitive bandwidth for high-level reasoning and creative decision-making.
+1. A **knowledge base / wiki** that stores the framework’s concepts, entities, definitions, distinctions, and relationships.
+2. A **book manuscript system** that uses that knowledge base as grounded source material for planning, drafting, and critique.
 
-**The Goal: The Cognitive Exoskeleton**
-The goal is to build an AI-powered workspace that acts as a cognitive exoskeleton. It must seamlessly separate the _compounding of knowledge_ (the Wiki) from the _generation of output_ (the Manuscript) while keeping the human strictly in the loop as the executive arbiter.
+The knowledge-base side of the project is an adapted implementation of **Andrej Karpathy’s LLM Wiki concept**: instead of relying on raw-document retrieval every time, the system incrementally builds and maintains a persistent, structured Markdown wiki that accumulates synthesized knowledge over time.
 
-Specifically, the system aims to:
+The manuscript side is a separate but connected system that uses the wiki as grounding when generating and refining book copy.
 
-1. **Accumulate Knowledge Persistently:** Provide a mechanism where raw thoughts and transcripts are systematically ingested, vetted for contradictions, and permanently filed into an atomic, easily searchable knowledge base.
-2. **Offload Administrative Labor:** Delegate semantic search, file updates, narrative continuity checks, and initial prose drafting to specialized AI personas (Librarian, Ghostwriter).
-3. **Enhance Critical Reasoning:** Use dedicated AI personas (Reasoning Partner, Critic) as adversarial peers to stress-test logical frameworks and grade drafts against explicit plans.
-4. **Preserve Human Authority:** Guarantee that the AI never makes autonomous philosophical choices. The system handles the bookkeeping and synthesis, but every conceptual update, structural plan, and manuscript revision requires explicit human approval.
+---
 
-Perfect. An automated, configurable Pandoc build script resolves the final mechanical dependency. It perfectly supports your need for modular exporting without introducing unnecessary tooling overhead for collaboration.
+## 1. Monorepo Structure
 
-We have now systematically walked down every branch of the design tree and resolved all dependencies. Let’s confirm our shared understanding of the complete system architecture.
+The project lives in a single repository.
 
-### The System Architecture: Shared Understanding
+It contains, at minimum:
 
-**1. The Dual-System Monorepo**
-The project exists in a single repository containing a `wiki/` directory (for atomic concept files) and a `manuscript/` directory (granularly structured by Part/Chapter/Section, e.g., `C04S03.md`).
+- `inbox_raw/` or equivalent read-only source area for curated source documents
+- `wiki/` for atomic concept files
+- `manuscript/` for the book files, organized by part/chapter/section
+- shared configuration, prompts, scripts, and logs
 
-**2. Tooling & Compute**
-The system relies on the **Pi Agent** extension framework running entirely locally, but reasoning and vector embeddings are offloaded to **OpenRouter** cloud APIs. The agent discovers knowledge via a cloud-compatible fork of **QMD**, executing hybrid semantic searches directly from the CLI.
+This is a **monorepo** because the manuscript depends directly on the wiki for grounding, and keeping both systems together simplifies tooling, search, and controlled access.
 
-**3. The Four Personas (via System Prompts)**
-The Pi Agent utilizes strict system prompts to maintain boundaries:
+---
 
-- **The Librarian:** Reads transcripts from an inbox, searches the Wiki via QMD, proposes atomic updates to Wiki files, appends actions to `log.md`, and moves transcripts to an archive—always pausing for manual approval before writing.
-- **The Reasoning Partner:** Debates ideas with you. It is sandboxed from the Wiki to prevent context bloat. Once a debate concludes, it synthesizes the decisions into an inline Plan (YAML metadata + prose) and proposes writing it to the top of a manuscript file.
-- **The Ghostwriter:** Given an inline plan, it uses the YAML `Query Targets` to run QMD, reads the specific Wiki files, reads the immediately preceding manuscript file for narrative continuity, and drafts the prose beneath the inline plan.
-- **The Critic:** Reads the generated draft against the inline plan. It does not overwrite files or leave inline comments; it outputs an adversarial critique strictly to the TUI. You make executive decisions based on the critique and delegate revisions back to the Ghostwriter.
+## 2. Knowledge Base Model
 
-**4. State Management**
-State is tracked entirely within the files: the Wiki uses `log.md` for historical traceability, while the Manuscript uses `status:` tags in the YAML frontmatter to track progress (Planned, Drafted, Critiqued, Final).
+The wiki follows the **LLM Wiki** pattern rather than ordinary query-time RAG.
 
-**5. Executive Mandate**
-The system is designed strictly to support human decision-making. The AI performs the administrative labor of formatting, searching, drafting, and checking for logic, but all contradictions, conceptual updates, and final revisions require your manual approval via diffs.
+That means:
 
-**6. Compilation**
-A custom Node.js script utilizing `pandoc` will selectively or globally compile the granular manuscript files, stripping the YAML and inline plans, to produce clean output for review or publishing.
+- raw source documents remain immutable
+- the AI reads sources one at a time
+- the AI updates a persistent Markdown wiki
+- the wiki becomes the compounding knowledge layer between raw material and later reasoning/writing
+
+The wiki is made of **atomic Markdown files**, not large consolidated concept documents. Each distinct concept or tightly bounded concept-unit gets its own file where possible.
+
+This was chosen for:
+
+- better retrieval precision
+- safer AI edits
+- lower context pollution
+- clearer concept boundaries
+
+---
+
+## 3. Source Ingestion Workflow
+
+Source ingestion is **manual and curated**, not automatic.
+
+The user may place many files in the inbox, but no agent should automatically process them in bulk. Each source is intentionally selected and explicitly processed one by one through the agent.
+
+The ingestion workflow is:
+
+1. User selects a specific source file to process.
+2. The agent reads that source.
+3. The agent searches the existing wiki to determine where the new information belongs and what existing files it affects.
+4. The agent proposes updates to relevant atomic wiki files.
+5. A linting/checking pass runs automatically after that ingestion step.
+6. Any proposed changes require human review and approval before being committed.
+7. Once approved, the source is moved to a processed/archive location **and** the action is recorded in a log.
+
+Both mechanisms are used:
+
+- **directory moves** for quick visual status inspection
+- **log.md** (or equivalent) for traceability, history, and recovery
+
+---
+
+## 4. Discovery and Search
+
+The system uses tooling around the wiki rather than relying only on a hand-maintained index.
+
+The current direction is to use a **QMD-style search layer**, specifically via a cloud-compatible implementation/fork so that semantic retrieval and related search work can run through cloud APIs rather than requiring local model hosting.
+
+This preserves the advantages of the LLM Wiki / QMD approach while keeping setup and maintenance simpler.
+
+The search system exists to help the agent:
+
+- find relevant atomic wiki files
+- avoid duplication
+- understand where new information fits
+- retrieve the right grounding for writing tasks
+
+---
+
+## 5. Compute and Tooling
+
+The orchestration layer is centered on the **Pi Agent** ecosystem because it is extensible through prompts, skills, extensions, tools, commands, and interaction patterns.
+
+The system is intended to use strong cloud models rather than local models by default, prioritizing ease of setup and maintenance over local execution.
+
+The architecture assumes carefully designed **system-prompt restrictions** and scoped file access, rather than starting with hard code-level RBAC from day one. If empirical failures appear later, stricter enforcement can be introduced then.
+
+---
+
+## 6. The Three Personas
+
+The system is intentionally limited to **three** AI personas:
+
+### 1. The Reasoner
+
+The Reasoner is the primary intellectual partner.
+
+Its responsibilities include:
+
+- reasoning through concepts
+- debating definitions and distinctions
+- stress-testing the framework
+- helping determine where new information belongs in the wiki
+- helping determine how new information affects existing wiki files
+- synthesizing planning outputs for manuscript sections
+
+In other words, the Reasoner includes the higher-level “librarian-like” reasoning function. There is **not** a separate Librarian persona in the intended design.
+
+### 2. The Ghostwriter
+
+The Ghostwriter’s job is to generate initial prose drafts for manuscript sections based on an approved inline plan and grounded retrieval from the wiki.
+
+It handles writing labor, not executive judgment.
+
+### 3. The Critic
+
+The Critic evaluates drafts, including not only tone and style but also argument quality, conceptual fit, and whether the prose fulfills the plan.
+
+It may reason deeply and challenge the content, but it does **not** update the wiki directly.
+
+---
+
+## 7. Human-in-the-Loop Mandate
+
+This system is not intended to replace the human author.
+
+Its purpose is to maximize the author’s limited cognitive resources by delegating labor, not decision-making.
+
+The AI may:
+
+- act as memory
+- maintain files
+- retrieve context
+- draft copy
+- critique reasoning
+- surface contradictions
+- serve as a thinking partner
+
+But it must **not** make autonomous executive decisions about:
+
+- resolving conceptual conflicts
+- redefining the framework
+- deciding final manuscript direction
+- deciding how contradictions are settled
+
+Those decisions remain with the human.
+
+This is a foundational architectural rule of the whole system.
+
+---
+
+## 8. Contradictions and Conflict Handling
+
+When ingestion surfaces a contradiction between new material and the existing wiki, the system follows a strict **human-in-the-loop conflict resolution** model.
+
+The correct behavior is:
+
+- the agent halts
+- it flags the contradiction
+- it refuses to autonomously resolve the conceptual conflict
+- the human decides what to do
+
+The same principle applies when the Critic exposes issues that imply upstream framework revisions: those revisions are not handled automatically by the writing personas.
+
+---
+
+## 9. Manuscript File Structure
+
+The manuscript is stored in granular files, grouped by part and chapter, using the previously agreed small-file structure such as section-level files like:
+
+- `C04S03.md`
+
+Granularity is deliberate because it:
+
+- keeps context windows smaller
+- makes planning and drafting more targeted
+- improves continuity control
+- reduces accidental broad edits
+
+---
+
+## 10. Planning Model for Manuscript Sections
+
+Each manuscript file contains an **inline plan** at the top.
+
+This plan is not purely human-written; it is a **collaborative output** produced through interaction between the human and the Reasoner.
+
+The plan format is hybrid:
+
+- structured metadata for determinism, such as `Query Targets` / required concepts
+- human-readable natural-language planning prose
+
+This preserves both:
+
+- machine reliability
+- human readability and auditability
+
+The Reasoner should handle the labor of turning the agreed discussion into that structured inline plan, then propose it for approval.
+
+---
+
+## 11. Manuscript Status Tracking
+
+Each manuscript file tracks its own lifecycle state locally, using frontmatter.
+
+This self-contained status model is preferred over filename suffixes or an external-only tracker.
+
+Typical states may include stages such as:
+
+- planned
+- drafted
+- critiqued
+- final
+
+This keeps state close to the file itself and makes the manuscript easier to query and manage.
+
+---
+
+## 12. Book Drafting Retrieval Model
+
+For copywriting, the system uses a **middle-ground retrieval model** rather than fully autonomous guessing or fully manual file-path curation.
+
+The intended workflow is:
+
+1. Human + Reasoner collaborate to create a plan.
+2. The approved plan specifies key concepts/query targets.
+3. The Ghostwriter uses that plan to retrieve what it needs from the wiki semi-autonomously.
+4. If needed, the process can fall back to tighter manual curation.
+
+This avoids busywork while preserving human control over what the section is trying to accomplish.
+
+---
+
+## 13. Narrative Continuity
+
+To preserve continuity between adjacent manuscript sections, the current preferred method is:
+
+- inject the immediately previous section into context when drafting the next one
+
+This is the primary method for now.
+
+A rolling-summary approach remains a possible future experiment if adjacent-file injection proves insufficient in practice.
+
+---
+
+## 14. Critique Workflow
+
+The Critic does **not** directly overwrite manuscript files and does **not** leave inline comments inside them.
+
+Instead, the Critic delivers its critique in the terminal/UI conversation space, where discussion, pushback, and debate can occur.
+
+This keeps manuscript files clean and preserves the human’s role as decision-maker.
+
+Any approved revisions are then executed separately rather than silently merged by the Critic.
+
+---
+
+## 15. Modality Boundaries
+
+The system uses **strict modality** between knowledge work and manuscript work.
+
+If a manuscript critique reveals a flaw in the underlying framework, the correction should be handled through the Reasoner’s framework-maintenance role, not patched casually inside the writing flow by the Ghostwriter or Critic.
+
+This preserves conceptual hygiene.
+
+---
+
+## 16. Access Restrictions
+
+Persona restrictions are enforced initially through:
+
+- strong system prompts
+- scoped folder access
+- carefully limited context exposure
+
+The working assumption is that with high-capability models and carefully designed prompts, this is sufficient to start.
+
+The access philosophy is roughly:
+
+- Ghostwriter: can read the wiki as grounding, but only write manuscript targets it is explicitly allowed to work on
+- Critic: can inspect relevant manuscript and supporting context, but not perform wiki updates
+- Reasoner: can reason over curated context and, in the new system, perform the reasoning needed to maintain and update the wiki when invoked for that purpose
+
+If prompt-level enforcement later proves insufficient, stronger enforcement can be added.
+
+---
+
+## 17. Output and Compilation
+
+The manuscript will be compiled through an **automated Pandoc-based build process**.
+
+This build should be configurable so it can export:
+
+- the full manuscript
+- selected parts
+- selected chapters
+- selected sections/scenes
+
+The build process should strip planning/frontmatter as needed and generate shareable output suitable for external review.
+
+For collaborator feedback, the current requirement is simple exportability; no deeper automation around collaborator workflows is required for now.
+
+---
+
+## 18. Guiding Principle
+
+The entire project is best understood as a system for augmenting disciplined thought.
+
+It combines:
+
+- Karpathy-style **LLM Wiki** knowledge accumulation
+- grounded manuscript generation
+- explicit human oversight
+- specialized AI roles
+- granular files
+- manual curation
+- controlled retrieval
+- clean compilation
+
+Its purpose is not to automate authorship, but to build a reliable cognitive support system for developing, maintaining, and expressing a large philosophical framework without losing conceptual integrity.
