@@ -218,15 +218,15 @@ This plan is not purely human-written; it is a **collaborative output** produced
 
 The plan format is hybrid:
 
-- structured metadata for determinism, such as `Query Targets` / required concepts
+- structured metadata for determinism: a `wiki_targets: ["ConceptA.md"]` array containing exact Wiki files.
 - human-readable natural-language planning prose
 
 This preserves both:
 
-- machine reliability
-- human readability and auditability
+- **machine reliability**: The Ghostwriter doesn't guess or semantically search for what to read; it reads exactly the files the metadata tells it to.
+- **human readability and auditability**: The user can see plain-language logic and the exact files targeted before approving the plan.
 
-The Reasoner should handle the labor of turning the agreed discussion into that structured inline plan, then propose it for approval.
+The Reasoner should handle the labor of finding the right concepts via semantic search, turning the agreed discussion into that structured inline plan, and proposing it for approval.
 
 ---
 
@@ -238,27 +238,26 @@ This self-contained status model is preferred over filename suffixes or an exter
 
 Typical states may include stages such as:
 
-- planned
-- drafted
-- critiqued
-- final
+- `planned`
+- `drafted`
+- `critiqued`
+- `final`
 
-This keeps state close to the file itself and makes the manuscript easier to query and manage.
+**State changes are strictly human-gated.** AI personas (Ghostwriter, Critic, Reasoner) must not automatically increment a file's state just because they performed an action on it. The state reflects human approval (e.g., a file is `drafted` not when the Ghostwriter finishes typing, but when the human reviews and approves the draft). Agents must seek explicit confirmation before updating the status frontmatter.
 
 ---
 
 ## 12. Book Drafting Retrieval Model
 
-For copywriting, the system uses a **middle-ground retrieval model** rather than fully autonomous guessing or fully manual file-path curation.
+For copywriting, the system uses a **metadata-driven deterministic retrieval model** rather than fully autonomous guessing or fully manual file-path curation.
 
 The intended workflow is:
 
 1. Human + Reasoner collaborate to create a plan.
-2. The approved plan specifies key concepts/query targets.
-3. The Ghostwriter uses that plan to retrieve what it needs from the wiki semi-autonomously.
-4. If needed, the process can fall back to tighter manual curation.
+2. The Reasoner uses semantic search on the wiki to identify relevant concepts, and writes an approved plan specifying exact files in the `wiki_targets` frontmatter.
+3. The Ghostwriter reads those targeted files deterministically (plus adjacent manuscript sections) to construct its context window. It performs no semantic search of its own.
 
-This avoids busywork while preserving human control over what the section is trying to accomplish.
+This avoids busywork while preserving absolute control over what context the Ghostwriter sees when attempting to fulfill the prose plan.
 
 ---
 
