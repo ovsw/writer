@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Pi personas for the book project.",
   "scripts": {
+    "build": "pandoc --from=markdown --to=html $(find manuscript -name '*.md' | sort) -o build/book.html",
+    "typecheck": "echo 'No TypeScript sources — typecheck skipped.' && exit 0",
+    "test": "node --test test/**/*.mjs test/**/*.test.js",
     "pi:reasoner": "pi --system-prompt .pi/system-prompts/reasoner.md",
     "pi:ghostwriter": "pi --system-prompt .pi/system-prompts/ghostwriter.md",
     "pi:critic": "pi --system-prompt .pi/system-prompts/critic.md",
