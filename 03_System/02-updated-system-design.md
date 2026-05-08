@@ -78,13 +78,13 @@ The user may place many files in the inbox, but no agent should automatically pr
 
 The ingestion workflow is:
 
-1. User selects a specific source file to process.
-2. The agent reads that source.
-3. The agent searches the existing wiki to determine where the new information belongs and what existing files it affects.
-4. The agent proposes updates to relevant atomic wiki files.
-5. A linting/checking pass runs automatically after that ingestion step.
-6. Any proposed changes require human review and approval before being committed.
-7. Once approved, the source is moved to a processed/archive location **and** the action is recorded in a log.
+1. User selects a specific source file to process and invokes The Reasoner.
+2. The Reasoner reads the source and uses semantic search on the existing wiki to determine where the new information belongs and what existing files it affects.
+3. The Reasoner collaboratively produces a **Wiki Edit Plan** with the human.
+4. A linting/checking pass runs automatically after that ingestion step.
+5. Any proposed changes within the Wiki Edit Plan require human review and approval.
+6. Once approved, The Librarian executes the Wiki Edit Plan mechanically.
+7. The Librarian moves the source to a processed/archive location and the action is recorded in a log.
 
 Both mechanisms are used:
 
@@ -120,11 +120,11 @@ The architecture assumes carefully designed **system-prompt restrictions** and s
 
 ---
 
-## 6. The Three Personas
+## 6. The Agents: Three Intellectual, One Mechanical
 
-The system is intentionally limited to **three** AI personas:
+The system uses four specialized AI agents, split into two categories based on their agency and responsibilities: three "intellectual personas" and one "mechanical executor".
 
-### 1. The Reasoner
+### 1. The Reasoner (Intellectual Persona)
 
 The Reasoner is the primary intellectual partner.
 
@@ -137,17 +137,23 @@ Its responsibilities include:
 - helping determine how new information affects existing wiki files
 - synthesizing planning outputs for manuscript sections
 
-### 2. The Ghostwriter
+### 2. The Ghostwriter (Intellectual Persona)
 
 The Ghostwriter’s job is to generate initial prose drafts for manuscript sections based on an approved inline plan and grounded retrieval from the wiki.
 
 It handles writing labor, not executive judgment.
 
-### 3. The Critic
+### 3. The Critic (Intellectual Persona)
 
 The Critic evaluates drafts, including not only tone and style but also argument quality, conceptual fit, and whether the prose fulfills the plan.
 
 It may reason deeply and challenge the content, but it does **not** update the wiki directly.
+
+### 4. The Librarian (Mechanical Executor)
+
+The Librarian is the execution agent for knowledge management. 
+
+Its sole responsibility is to mechanically execute file operations defined in an approved Wiki Edit Plan (e.g., creating/updating Wiki Files, moving raw sources to the archive). It does not engage in debate, reasoning, or content generation.
 
 ---
 
@@ -218,12 +224,12 @@ This plan is not purely human-written; it is a **collaborative output** produced
 
 The plan format is hybrid:
 
-- structured metadata for determinism: a `wiki_targets: ["ConceptA.md"]` array containing exact Wiki files.
+- structured metadata for determinism within the manuscript frontmatter: a `wiki_targets: ["ConceptA.md"]` array containing exact Wiki files, and a `previous_section: "C01S01.md"` reference.
 - human-readable natural-language planning prose
 
 This preserves both:
 
-- **machine reliability**: The Ghostwriter doesn't guess or semantically search for what to read; it reads exactly the files the metadata tells it to.
+- **machine reliability**: The Ghostwriter doesn't guess or semantically search for what to read; it reads exactly the files the metadata tells it to (both the Wiki targets and the explicitly mapped previous section).
 - **human readability and auditability**: The user can see plain-language logic and the exact files targeted before approving the plan.
 
 The Reasoner should handle the labor of finding the right concepts via semantic search, turning the agreed discussion into that structured inline plan, and proposing it for approval.
@@ -254,8 +260,8 @@ For copywriting, the system uses a **metadata-driven deterministic retrieval mod
 The intended workflow is:
 
 1. Human + Reasoner collaborate to create a plan.
-2. The Reasoner uses semantic search on the wiki to identify relevant concepts, and writes an approved plan specifying exact files in the `wiki_targets` frontmatter.
-3. The Ghostwriter reads those targeted files deterministically (plus adjacent manuscript sections) to construct its context window. It performs no semantic search of its own.
+2. The Reasoner uses semantic search on the wiki to identify relevant concepts, and writes an approved plan specifying exact files in the `wiki_targets` frontmatter, while also explicitly mapping the `previous_section` frontmatter path.
+3. The Ghostwriter reads those targeted files and the previous section deterministically to construct its context window. It performs no semantic search of its own.
 
 This avoids busywork while preserving absolute control over what context the Ghostwriter sees when attempting to fulfill the prose plan.
 

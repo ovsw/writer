@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "description": "Pi personas for the book project.",
   "scripts": {
-    "pi:reason": "pi --system-prompt .pi/system-prompts/reasoning.md",
-    "pi:write": "pi --system-prompt .pi/system-prompts/author.md",
+    "pi:reasoner": "pi --system-prompt .pi/system-prompts/reasoner.md",
+    "pi:ghostwriter": "pi --system-prompt .pi/system-prompts/ghostwriter.md",
+    "pi:critic": "pi --system-prompt .pi/system-prompts/critic.md",
     "pi:code": "pi"
   }
 }
