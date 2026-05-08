@@ -3,8 +3,18 @@
   "version": "1.0.0",
   "description": "Pi personas for the book project.",
   "scripts": {
-    "pi:reason": "pi --system-prompt .pi/system-prompts/reasoning.md",
-    "pi:write": "pi --system-prompt .pi/system-prompts/author.md",
-    "pi:code": "pi"
+    "build": "pandoc --from=markdown --to=html $(find manuscript -name '*.md' | sort) -o build/book.html",
+    "typecheck": "echo 'No TypeScript sources — typecheck skipped.' && exit 0",
+    "test": "node --test test/**/*.mjs test/**/*.test.js",
+    "pi:reasoner": "pi --system-prompt .pi/system-prompts/reasoner.md",
+    "pi:ghostwriter": "pi --system-prompt .pi/system-prompts/ghostwriter.md",
+    "pi:critic": "pi --system-prompt .pi/system-prompts/critic.md",
+    "pi:librarian": "pi --system-prompt .pi/system-prompts/librarian.md",
+    "pi:code": "pi",
+    "sandcastle": "npx tsx .sandcastle/main.mts",
+    "sandcastle:smoke": "npx tsx .sandcastle/smoke-test.mts"
+  },
+  "devDependencies": {
+    "@ai-hero/sandcastle": "^0.5.10"
   }
 }
