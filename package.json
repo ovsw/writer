@@ -9,6 +9,7 @@
     "pi:reasoner": "pi --system-prompt .pi/system-prompts/reasoner.md",
     "pi:ghostwriter": "pi --system-prompt .pi/system-prompts/ghostwriter.md",
     "pi:critic": "pi --system-prompt .pi/system-prompts/critic.md",
+    "pi:librarian": "pi --system-prompt .pi/system-prompts/librarian.md",
     "pi:code": "pi",
     "sandcastle": "npx tsx .sandcastle/main.mts",
     "sandcastle:smoke": "npx tsx .sandcastle/smoke-test.mts"
