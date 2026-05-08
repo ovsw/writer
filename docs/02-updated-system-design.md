@@ -39,7 +39,8 @@ The project lives in a single repository.
 
 It contains, at minimum:
 
-- `inbox_raw/` or equivalent read-only source area for curated source documents
+- `raw/to-ingest/` for uncurated source documents pending ingestion
+- `raw/ingested/` for archived source documents that have been ingested
 - `wiki/` for atomic concept files
 - `manuscript/` for the book files, organized by part/chapter/section
 - shared configuration, prompts, scripts, and logs
@@ -68,6 +69,21 @@ This was chosen for:
 - lower context pollution
 - clearer concept boundaries
 
+### Wiki Maintenance (Linting)
+
+To keep the wiki healthy as it grows, a periodic, AI-assisted **linting pass** is used based on Andrej Karpathy's LLM Wiki specifications. 
+This process is **not automatic**; it is initiated explicitly by the user, likely as an Agent Skill executed by The Reasoner.
+
+The linting pass involves The Reasoner health-checking the wiki by identifying:
+- contradictions between Wiki Files
+- stale claims that newer ingested sources have superseded
+- orphan files with no inbound links
+- important domain concepts mentioned but lacking their own dedicated Wiki File
+- missing cross-references
+- data gaps requiring additional research or sources
+
+The Reasoner acts as a diagnostic consultant, suggesting corrections and questions to investigate, but all structural or conceptual maintenance requires a resulting **Wiki Edit Plan** and human approval before execution.
+
 ---
 
 ## 3. Source Ingestion Workflow
@@ -81,10 +97,9 @@ The ingestion workflow is:
 1. User selects a specific source file to process and invokes The Reasoner.
 2. The Reasoner reads the source and uses semantic search on the existing wiki to determine where the new information belongs and what existing files it affects.
 3. The Reasoner collaboratively produces a **Wiki Edit Plan** with the human.
-4. A linting/checking pass runs automatically after that ingestion step.
-5. Any proposed changes within the Wiki Edit Plan require human review and approval.
-6. Once approved, The Librarian executes the Wiki Edit Plan mechanically.
-7. The Librarian moves the source to a processed/archive location and the action is recorded in a log.
+4. Any proposed changes within the Wiki Edit Plan require human review and approval.
+5. Once approved, The Librarian executes the Wiki Edit Plan mechanically.
+6. The Librarian moves the source file from `raw/to-ingest/` to `raw/ingested/` and the action is recorded in a log.
 
 Both mechanisms are used:
 
@@ -95,14 +110,13 @@ Both mechanisms are used:
 
 ## 4. Discovery and Search
 
-The system uses tooling around the wiki rather than relying only on a hand-maintained index.
+The system relies on tooling around the wiki rather than relying only on a hand-maintained index.
 
-The current direction is to use a **QMD-style search layer**, specifically via a cloud-compatible implementation/fork so that semantic retrieval and related search work can run through cloud APIs rather than requiring local model hosting.
+The architecture mandates using a **QMD-style search layer**, specifically leveraging implementations like [Jamie Quint's QMD (Query Markdown)](https://github.com/jamiequint/qmd). This semantic retrieval layer allows the AI to perform vector-based discovery over the atomic Wiki files without needing to parse the entire directory structure manually.
 
-This preserves the advantages of the LLM Wiki / QMD approach while keeping setup and maintenance simpler.
+*Current Implementation Note:* Until QMD is locally integrated into the agent toolset, The Reasoner must simulate discovery using standard shell text-search utilities (e.g., `rg`, `find`, `grep`) combined with manual file reading.
 
 The search system exists to help the agent:
-
 - find relevant atomic wiki files
 - avoid duplication
 - understand where new information fits
@@ -203,9 +217,11 @@ The same principle applies when the Critic exposes issues that imply upstream fr
 
 ## 9. Manuscript File Structure
 
-The manuscript is stored in granular files, grouped by part and chapter, using the previously agreed small-file structure such as section-level files like:
+The manuscript is stored in granular files, grouped by part and chapter directories with descriptive slugs, using the structure:
 
-- `C04S03.md`
+`manuscript/PX - <Part Name>/CY - <Chapter Name>/CYSZ - <Section Name>.md`
+
+For example: `manuscript/P01 - The Unanswered Question/C04 - What If We Had the Answer/C04S03 - The Conversations You've Never Had.md`
 
 Granularity is deliberate because it:
 
@@ -224,13 +240,13 @@ This plan is not purely human-written; it is a **collaborative output** produced
 
 The plan format is hybrid:
 
-- structured metadata for determinism within the manuscript frontmatter: a `wiki_targets: ["ConceptA.md"]` array containing exact Wiki files, and a `previous_section: "C01S01.md"` reference.
-- human-readable natural-language planning prose
+- structured metadata for determinism within **YAML frontmatter** (`---`): a `wiki_targets: ["wiki/ConceptA.md"]` array containing exact Wiki files, and a `previous_section: "manuscript/.../C01S01 - Title.md"` reference. All paths must be full relative paths from the repository root.
+- human-readable natural-language planning prose, stored immediately below the frontmatter, wrapped securely in an **HTML comment block** (`<!-- INLINE PLAN ... -->`).
 
-This preserves both:
+Storing the prose plan in an HTML comment preserves both:
 
 - **machine reliability**: The Ghostwriter doesn't guess or semantically search for what to read; it reads exactly the files the metadata tells it to (both the Wiki targets and the explicitly mapped previous section).
-- **human readability and auditability**: The user can see plain-language logic and the exact files targeted before approving the plan.
+- **human readability and auditability**: The user can see plain-language logic and the exact files targeted before approving the plan. Because it is an HTML comment, Pandoc natively ignores it during compilation without requiring fragile YAML multi-line string manipulation.
 
 The Reasoner should handle the labor of finding the right concepts via semantic search, turning the agreed discussion into that structured inline plan, and proposing it for approval.
 
@@ -293,11 +309,17 @@ Once the critique is debated and approved, The Critic generates a structured **M
 
 ## 15. Modality Boundaries
 
-The system uses **strict modality** between knowledge work and manuscript work.
+The system uses **strict modality** between knowledge work and manuscript work. Modality transitions require explicit task switching by the user.
 
-If a manuscript critique reveals a flaw in the underlying framework, the correction should be handled through the Reasoner’s framework-maintenance role, not patched casually inside the writing flow by the Ghostwriter or Critic.
+If a manuscript critique reveals a flaw in the underlying framework, the correction must not be patched casually inside the writing flow by The Ghostwriter or The Critic. This preserves conceptual hygiene.
 
-This preserves conceptual hygiene.
+The required hand-off workflow when a `FRAMEWORK_CONFLICT` occurs during manuscript work is:
+
+1. The Critic halts its review and raises the contradiction to the user.
+2. The user switches context, invoking The Reasoner.
+3. The Reasoner investigates the conceptual conflict, debates the resolution with the human, and generates a Wiki Edit Plan.
+4. The user approves the plan and The Librarian executes the Wiki updates.
+5. The user returns to the manuscript flow, re-invoking The Ghostwriter/Critic to pull in the updated Wiki Files and resume the targeted writing task based on the corrected framework.
 
 ---
 
@@ -342,7 +364,7 @@ For collaborator feedback, the current requirement is simple exportability; no d
 
 The entire system relies on **Git** as the foundational version control and safety net mechanism. 
 
-While individual files track structural state via frontmatter constraints (e.g., `status: drafted`) and ingestion tasks use directory architecture (`inbox_raw/` moving to an archive), the system explicitly mandates a **Save State** practice for preventing destructive AI behavior.
+While individual files track structural state via frontmatter constraints (e.g., `status: drafted`) and ingestion tasks use directory architecture (`raw/to-ingest/` moving to `raw/ingested/`), the system explicitly mandates a **Save State** practice for preventing destructive AI behavior.
 
 A **Save State** is a manual Git commit made immediately before delegating any major or destructive task to an execution agent (e.g., handing off a Wiki Edit Plan to the Librarian, or a Manuscript Revision Plan to the Ghostwriter). If the AI execution introduces unwanted changes, hallucinates, or breaks continuity, the human can instantly roll back to the clean Save State commit, bypassing the need to manually undo AI edits line-by-line.
 
