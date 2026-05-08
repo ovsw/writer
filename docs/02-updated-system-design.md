@@ -287,7 +287,7 @@ Instead, the Critic delivers its critique in the terminal/UI conversation space,
 
 This keeps manuscript files clean and preserves the human’s role as decision-maker.
 
-Any approved revisions are then executed separately rather than silently merged by the Critic.
+Once the critique is debated and approved, The Critic generates a structured **Manuscript Revision Plan** summarizing the exact approved revisions. This plan is then explicitly handed off by the human to The Ghostwriter, which executes the specific changes. This ensures that the Ghostwriter does not perform unconstrained, sweeping edits beyond what was approved.
 
 ---
 
@@ -338,7 +338,17 @@ For collaborator feedback, the current requirement is simple exportability; no d
 
 ---
 
-## 18. Guiding Principle
+## 18. Version Control and Rollbacks
+
+The entire system relies on **Git** as the foundational version control and safety net mechanism. 
+
+While individual files track structural state via frontmatter constraints (e.g., `status: drafted`) and ingestion tasks use directory architecture (`inbox_raw/` moving to an archive), the system explicitly mandates a **Save State** practice for preventing destructive AI behavior.
+
+A **Save State** is a manual Git commit made immediately before delegating any major or destructive task to an execution agent (e.g., handing off a Wiki Edit Plan to the Librarian, or a Manuscript Revision Plan to the Ghostwriter). If the AI execution introduces unwanted changes, hallucinates, or breaks continuity, the human can instantly roll back to the clean Save State commit, bypassing the need to manually undo AI edits line-by-line.
+
+---
+
+## 19. Guiding Principle
 
 The entire project is best understood as a system for augmenting disciplined thought.
 
